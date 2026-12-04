@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tempo Performance | Personal Trainer in Fitzrovia, London</title>
+<meta name="description" content="One to one personal training with Julian Ernst in a private training area in Fitzrovia, London. Start with a free 30 minute consultation.">
+<meta property="og:title" content="Tempo Performance | Personal Trainer in Fitzrovia">
+<meta property="og:description" content="One to one coaching in a private training area at 1 Cavendish Mews North, Fitzrovia. Free 30 minute consultation to start.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.tempoperformance.com/assets/tempo-coaching-display.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#060806;
+  --coal:#0d100b;
+  --panel:#12160e;
+  --lime:#c6f52e;
+  --lime-dim:#9dc71f;
+  --white:#f4f7ec;
+  --muted:#a7ad9c;
+  --line:rgba(198,245,46,.22);
+  --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+h1,h2,h3,.big-num{font-family:"Archivo",sans-serif;text-transform:uppercase;line-height:.95;letter-spacing:-.01em}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+.kicker{color:var(--lime);font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:.78rem}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--lime);color:#0a0d05;font-family:"Archivo",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:16px 28px;border:none;border-radius:10px;cursor:pointer;font-size:.95rem;text-decoration:none;position:relative;overflow:hidden;transition:transform .15s ease-out, box-shadow .2s ease-out;box-shadow:0 1px 2px rgba(0,0,0,.5),0 10px 28px rgba(198,245,46,.14)}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .5s ease}
+.btn:hover::after{left:130%}
+.btn:hover{box-shadow:0 2px 4px rgba(0,0,0,.5),0 16px 36px rgba(198,245,46,.22)}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:transparent;color:var(--white);border:2px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--lime);color:var(--lime)}
+
+/* NAV */
+header{position:sticky;top:0;z-index:60;background:rgba(6,8,6,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;max-width:1200px;margin:0 auto}
+.logo{font-family:"Archivo",sans-serif;font-weight:900;font-size:1.35rem;text-transform:uppercase;text-decoration:none}
+.logo span{color:var(--lime)}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{text-decoration:none;font-weight:600;font-size:.92rem;text-transform:uppercase;letter-spacing:.06em}
+.nav-links a:hover{color:var(--lime)}
+.nav-cta{padding:11px 20px;font-size:.82rem}
+.burger{display:none;background:none;border:none;cursor:pointer;padding:8px}
+.burger span{display:block;width:26px;height:3px;background:var(--lime);margin:5px 0}
+.mobile-menu{display:none;background:var(--coal);border-bottom:1px solid var(--line);padding:10px 22px 20px}
+.mobile-menu a{display:block;padding:12px 0;text-decoration:none;font-weight:600;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid rgba(255,255,255,.06)}
+.mobile-menu.open{display:block}
+
+/* HERO */
+.hero{position:relative;padding:84px 0 110px;clip-path:polygon(0 0,100% 0,100% calc(100% - 46px),0 100%);background:radial-gradient(900px 480px at 85% -10%,rgba(198,245,46,.14),transparent 60%),var(--coal)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(2.9rem,7vw,5.4rem);font-weight:900}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line-inner{display:inline-block}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p.lead{color:var(--muted);font-size:1.13rem;margin:24px 0 30px;max-width:520px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-photo{position:relative}
+.hero-photo img{width:100%;height:520px;object-fit:cover;border-radius:var(--radius);border:1px solid var(--line)}
+.hero-badge{position:absolute;left:-16px;bottom:26px;background:var(--lime);color:#0a0d05;border-radius:12px;padding:14px 18px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.hero-badge strong{font-family:"Archivo",sans-serif;font-size:1.5rem;display:block;line-height:1}
+.hero-badge small{font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:.7rem}
+.hero-stats{display:flex;gap:38px;margin-top:44px;flex-wrap:wrap}
+.stat .num{font-family:"Archivo",sans-serif;font-weight:900;font-size:2.6rem;color:var(--lime);line-height:1}
+.stat p{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+
+/* MARQUEE */
+.marquee{background:var(--lime);color:#0a0d05;overflow:hidden;padding:13px 0;transform:rotate(-1.2deg) scale(1.02);margin:26px 0 0}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scrollX 26s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{font-family:"Archivo",sans-serif;font-weight:800;text-transform:uppercase;font-size:1.02rem;padding:0 26px;white-space:nowrap}
+@keyframes scrollX{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{padding:96px 0}
+.sec-head{max-width:720px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(2rem,4.6vw,3.3rem);font-weight:900;margin-top:12px}
+.sec-head h2 em{font-style:normal;color:var(--lime)}
+.sec-head p{color:var(--muted);margin-top:14px;font-size:1.05rem}
+
+/* METHOD */
+.method-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.method-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px 22px 30px;position:relative}
+.method-card .big-num{font-size:3.6rem;font-weight:900;color:transparent;-webkit-text-stroke:2px var(--lime);line-height:1}
+.method-card h3{font-size:1.25rem;margin:16px 0 8px}
+.method-card p{color:var(--muted);font-size:.95rem}
+.parallax-band{margin-top:56px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);height:380px;position:relative}
+.parallax-band img{width:100%;height:130%;object-fit:cover;position:absolute;top:-15%;left:0}
+.parallax-band .band-label{position:absolute;left:22px;bottom:20px;background:rgba(6,8,6,.82);border:1px solid var(--line);border-radius:10px;padding:12px 18px;font-weight:600;z-index:2}
+
+/* PROGRAMMES */
+#programmes{background:var(--coal);clip-path:polygon(0 40px,100% 0,100% calc(100% - 40px),0 100%);padding:130px 0}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.tab{background:transparent;color:var(--white);border:2px solid var(--line);border-radius:999px;padding:10px 22px;font-family:"Space Grotesk",sans-serif;font-weight:700;text-transform:uppercase;font-size:.82rem;letter-spacing:.05em;cursor:pointer;transition:all .18s ease-out}
+.tab:hover{border-color:var(--lime)}
+.tab:active{transform:scale(.96)}
+.tab.active{background:var(--lime);color:#0a0d05;border-color:var(--lime)}
+.prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.prog-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .25s ease-out,box-shadow .25s ease-out,border-color .25s ease-out}
+.prog-card:hover{transform:translateY(-8px);border-color:var(--lime);box-shadow:0 22px 44px rgba(0,0,0,.5)}
+.prog-card .imgbox{overflow:hidden;height:190px}
+.prog-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.prog-card:hover img{transform:scale(1.09)}
+.prog-body{padding:24px}
+.prog-body .pnum{font-family:"Archivo",sans-serif;font-weight:900;font-size:2rem;color:var(--lime);line-height:1}
+.prog-body h3{font-size:1.3rem;margin:10px 0 8px}
+.prog-body p{color:var(--muted);font-size:.95rem}
+.prog-card.hidden{display:none}
+
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px}
+.step .big-num{font-size:4.2rem;font-weight:900;color:var(--lime);line-height:1}
+.step h3{font-size:1.3rem;margin:14px 0 8px}
+.step p{color:var(--muted);font-size:.96rem}
+.trainer-note{margin-top:44px;display:grid;grid-template-columns:.85fr 1.15fr;gap:34px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.trainer-note img{width:100%;height:100%;min-height:300px;object-fit:cover}
+.trainer-note div{padding:30px 30px 30px 0}
+.trainer-note h3{font-size:1.7rem;margin-bottom:10px}
+.trainer-note p{color:var(--muted)}
+.trainer-note ul{list-style:none;margin-top:16px}
+.trainer-note li{padding:7px 0 7px 26px;position:relative;font-weight:500}
+.trainer-note li::before{content:"";position:absolute;left:0;top:14px;width:12px;height:12px;background:var(--lime);clip-path:polygon(0 0,100% 50%,0 100%)}
+
+/* FAQ */
+#faq{background:var(--coal);clip-path:polygon(0 40px,100% 0,100% 100%,0 100%);padding-top:130px}
+.faq-item{border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;background:var(--panel);overflow:hidden}
+.faq-q{width:100%;background:none;border:none;color:var(--white);text-align:left;padding:22px 24px;font-family:"Archivo",sans-serif;font-weight:700;font-size:1.05rem;text-transform:uppercase;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq-q .plus{color:var(--lime);font-size:1.5rem;transition:transform .3s ease;flex-shrink:0}
+.faq-item.open .faq-q .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .38s ease}
+.faq-a p{padding:0 24px 22px;color:var(--muted)}
+
+/* FORM */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.contact-facts{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+.contact-facts h3{font-size:1.4rem;margin-bottom:16px}
+.contact-facts p{color:var(--muted);margin-bottom:12px}
+.contact-facts strong{color:var(--white)}
+.contact-facts a{color:var(--lime);text-decoration:none;font-weight:600}
+form label{display:block;font-weight:600;text-transform:uppercase;font-size:.8rem;letter-spacing:.07em;margin:0 0 8px;color:var(--muted)}
+form input,form select,form textarea{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--white);padding:14px 16px;font-family:"Space Grotesk",sans-serif;font-size:1rem;margin-bottom:20px}
+form input:focus,form select:focus,form textarea:focus{outline:2px solid var(--lime);outline-offset:1px}
+form select option{background:var(--panel)}
+
+/* FOOTER */
+footer{background:#040504;border-top:1px solid var(--line);padding:56px 0 34px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px;margin-bottom:36px}
+footer h4{font-family:"Archivo",sans-serif;text-transform:uppercase;margin-bottom:14px;font-size:1rem}
+footer p,footer a{color:var(--muted);font-size:.95rem}
+footer a{text-decoration:none;display:block;margin-bottom:8px}
+footer a:hover{color:var(--lime)}
+.credit{border-top:1px solid rgba(255,255,255,.07);padding-top:20px;color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+.float-mail{position:fixed;right:20px;bottom:20px;z-index:70;background:var(--lime);color:#0a0d05;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 32px rgba(0,0,0,.55);text-decoration:none;transition:transform .15s ease-out}
+.float-mail:active{transform:scale(.96)}
+.float-mail svg{width:26px;height:26px}
+
+@media(max-width:920px){
+  .hero-grid,.form-grid,.trainer-note{grid-template-columns:1fr}
+  .trainer-note div{padding:26px}
+  .method-grid{grid-template-columns:repeat(2,1fr)}
+  .prog-grid,.steps{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .hero-photo img{height:380px}
+}
+@media(max-width:600px){
+  .nav-links{display:none}
+  .burger{display:block}
+  .prog-grid,.steps,.method-grid,.foot-grid{grid-template-columns:1fr}
+  section{padding:70px 0}
+  .hero{padding:56px 0 90px}
+  .hero-badge{left:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .marquee-track{animation:none}
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#top">Tempo<span>.</span></a>
+    <nav class="nav-links">
+      <a href="#training">Training</a>
+      <a href="#programmes">Programmes</a>
+      <a href="#start">How It Starts</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn nav-cta" href="#consult">Free Consultation</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#training">Training</a>
+    <a href="#programmes">Programmes</a>
+    <a href="#start">How It Starts</a>
+    <a href="#faq">FAQ</a>
+    <a href="#consult">Free Consultation</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">Personal training · Fitzrovia, London</p>
+      <h1>
+        <span class="line"><span class="line-inner">Train one</span></span>
+        <span class="line"><span class="line-inner">to one.</span></span>
+        <span class="line"><span class="line-inner"><em>Train with</em></span></span>
+        <span class="line"><span class="line-inner"><em>a system.</em></span></span>
+      </h1>
+      <p class="lead">Work one to one with Julian Ernst in a private training area in Fitzrovia. Whether you want to get stronger, lose body fat or improve your long-term health, Julian adapts your programme as you progress.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#consult">Book a free consultation</a>
+        <a class="btn ghost" href="#programmes">See programmes</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="num punch">1:1</div><p>Every session, with Julian</p></div>
+        <div class="stat"><div class="num punch">30</div><p>Minute free consultation</p></div>
+        <div class="stat"><div class="num punch">24h</div><p>Studio open, appointment only</p></div>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="https://www.tempoperformance.com/assets/tempo-coaching-display.webp" alt="Julian Ernst coaching a client during a strength session in Fitzrovia">
+      <div class="hero-badge"><strong>Private</strong><small>Training area, Fitzrovia</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>Assess</span><span>Design</span><span>Coach</span><span>Review</span><span>One to one coaching</span><span>Private training area</span><span>Free consultation</span><span>Fitzrovia · London</span>
+  </div>
+</div>
+
+<!-- WHAT TRAINING LOOKS LIKE -->
+<section id="training">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">The Tempo Method</p>
+      <h2>What training <em>looks like</em></h2>
+      <p>Good coaching removes guesswork. Julian sets the priority, coaches the work and adjusts the plan from evidence, not trends. Every programme runs on the same four steps.</p>
+    </div>
+    <div class="method-grid">
+      <div class="method-card reveal"><div class="big-num">01</div><h3>Assess</h3><p>Goal, training history and current capacity.</p></div>
+      <div class="method-card reveal"><div class="big-num">02</div><h3>Design</h3><p>A focused programme built for your week.</p></div>
+      <div class="method-card reveal"><div class="big-num">03</div><h3>Coach</h3><p>Clear execution and useful feedback in every session.</p></div>
+      <div class="method-card reveal"><div class="big-num">04</div><h3>Review</h3><p>Progress, recovery and the next adjustment.</p></div>
+    </div>
+    <div class="parallax-band reveal">
+      <img id="parallaxImg" src="https://www.tempoperformance.com/assets/tempo-strength-display.webp" alt="Julian Ernst coaching a client during a strength exercise">
+      <div class="band-label">Your appointment is in a private training area at 1 Cavendish Mews North.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMMES -->
+<section id="programmes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Programmes</p>
+      <h2>Pick the outcome. <em>Tempo builds the plan.</em></h2>
+      <p>Choose the outcomes that matter now. The programme connects them, then evolves with your capacity, schedule and goals.</p>
+    </div>
+    <div class="tabs reveal" role="tablist">
+      <button class="tab active" data-filter="all">All</button>
+      <button class="tab" data-filter="strength">Strength</button>
+      <button class="tab" data-filter="fatloss">Fat loss</button>
+      <button class="tab" data-filter="health">Long-term health</button>
+      <button class="tab" data-filter="hyrox">HYROX</button>
+    </div>
+    <div class="prog-grid">
+      <article class="prog-card reveal" data-cat="health">
+        <div class="imgbox"><img src="https://www.tempoperformance.com/assets/julian-coaching-display.webp" alt="One to one coaching session at Tempo Performance"></div>
+        <div class="prog-body"><div class="pnum">01</div><h3>Long-term health</h3><p>Build strength and physical capacity you can continue using for the years ahead.</p></div>
+      </article>
+      <article class="prog-card reveal" data-cat="fatloss">
+        <div class="imgbox"><img src="https://www.tempoperformance.com/assets/tempo-coaching-display.webp" alt="Client training with Julian Ernst in Fitzrovia"></div>
+        <div class="prog-body"><div class="pnum">02</div><h3>Body fat loss</h3><p>Connect resistance training with practical habits and regular review.</p></div>
+      </article>
+      <article class="prog-card reveal" data-cat="strength">
+        <div class="imgbox"><img src="https://www.tempoperformance.com/assets/tempo-strength-display.webp" alt="Strength training coached at Tempo Performance"></div>
+        <div class="prog-body"><div class="pnum">03</div><h3>Strength, mobility and posture</h3><p>Feel stronger and move more freely for work and everyday life.</p></div>
+      </article>
+      <article class="prog-card reveal" data-cat="strength">
+        <div class="imgbox"><img src="https://www.tempoperformance.com/assets/julian-coaching-display.webp" alt="Structured training plan at Tempo Performance"></div>
+        <div class="prog-body"><div class="pnum">04</div><h3>Build muscle and shape your body</h3><p>Develop muscle and definition with a structured training plan.</p></div>
+      </article>
+      <article class="prog-card reveal" data-cat="hyrox">
+        <div class="imgbox"><img src="https://www.tempoperformance.com/assets/tempo-coaching-display.webp" alt="Race preparation training at Tempo Performance"></div>
+        <div class="prog-body"><div class="pnum">05</div><h3>HYROX personal training</h3><p>Preparing for a race? Training covers running, strength and station preparation.</p></div>
+      </article>
+      <article class="prog-card reveal" data-cat="health fatloss strength">
+        <div class="imgbox"><img src="https://www.tempoperformance.com/assets/tempo-strength-display.webp" alt="One to one personal training in Fitzrovia"></div>
+        <div class="prog-body"><div class="pnum">06</div><h3>One to one coaching</h3><p>The full system, built around your starting point: assess, design, coach, review.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT STARTS -->
+<section id="start">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">How it starts</p>
+      <h2>Three steps to <em>your first session</em></h2>
+      <p>It begins with a conversation, not a commitment. The first step is a free 30 minute consultation to discuss your goals and training history.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="big-num">1</div><h3>Get in touch</h3><p>Call 07448 228996 or email info@tempoperformance.com to arrange your free consultation.</p></div>
+      <div class="step reveal"><div class="big-num">2</div><h3>Meet Julian</h3><p>Meet at the Fitzrovia studio or speak by phone. Julian will meet you at the entrance, off Hallam Street.</p></div>
+      <div class="step reveal"><div class="big-num">3</div><h3>Discuss and decide</h3><p>Talk through your goal, how often you can train and what coaching would cost. Then choose a schedule that fits your week.</p></div>
+    </div>
+    <div class="trainer-note reveal">
+      <img src="https://www.tempoperformance.com/assets/julian-coaching-display.webp" alt="Julian Ernst working directly with a client at Tempo Performance">
+      <div>
+        <h3>Meet your trainer, Julian Ernst</h3>
+        <p>Julian coaches your sessions himself. He holds a BSc in Sport and Exercise Science and a Level 3 Personal Training qualification. At your first assessment, he looks at how you move and helps you choose a training schedule that fits your week.</p>
+        <ul>
+          <li>One to one coaching with Julian</li>
+          <li>A programme built around your response</li>
+          <li>Clear feedback and measured progression</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Questions</p>
+      <h2>Before you <em>book</em></h2>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q">How do I start?<span class="plus">+</span></button>
+      <div class="faq-a"><p>The first step is a free 30 minute consultation. You discuss your goals and training history with Julian, arranged by call or email, either at the Fitzrovia studio or by phone.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q">Where is the studio?<span class="plus">+</span></button>
+      <div class="faq-a"><p>Tempo Performance is at 1 Cavendish Mews North, Fitzrovia, London W1W 6LA. The entrance is off Hallam Street, and Julian will meet you at the entrance. Great Portland Street is usually the shortest walk from the Tube.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q">Is the training really one to one?<span class="plus">+</span></button>
+      <div class="faq-a"><p>Yes. Julian coaches your sessions himself in a private training area. Other gym users may be elsewhere in the building, but your appointment is in the private area.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q">What does coaching cost?<span class="plus">+</span></button>
+      <div class="faq-a"><p>Cost is covered in your free consultation, where you discuss your goal and how often you can train. There is no price list to guess from, the conversation comes first.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q">When is the studio open?<span class="plus">+</span></button>
+      <div class="faq-a"><p>The building is open 24 hours every day, and Tempo training is by appointment only. Building facilities available to Tempo clients include a wet room, cold plunge, sauna, shower and restroom.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q">What if I need physiotherapy input?<span class="plus">+</span></button>
+      <div class="faq-a"><p>Tempo can arrange an independent physiotherapist when needed, subject to availability. With your permission, Julian can use their guidance to adapt your training. Julian does not diagnose or treat medical conditions.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSULTATION FORM -->
+<section id="consult">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Free consultation</p>
+      <h2>Request your <em>free 30 minutes</em></h2>
+      <p>Fill this in and it opens a ready written email to Tempo Performance. Add anything else you want Julian to know.</p>
+    </div>
+    <div class="form-grid">
+      <div class="contact-facts reveal">
+        <h3>Tempo Performance</h3>
+        <p><strong>Studio:</strong> 1 Cavendish Mews North, Fitzrovia, London W1W 6LA. Entrance off Hallam Street.</p>
+        <p><strong>Phone:</strong> <a href="tel:+447448228996">07448 228996</a></p>
+        <p><strong>Email:</strong> <a href="mailto:info@tempoperformance.com">info@tempoperformance.com</a></p>
+        <p><strong>Instagram:</strong> <a href="https://www.instagram.com/tempoperformancept" target="_blank" rel="noopener">@tempoperformancept</a></p>
+        <p><strong>Hours:</strong> Open 24 hours every day, appointment only.</p>
+        <p>Meet Julian at the studio or speak by phone. Use the consultation to discuss your goal, how often you can train and what coaching would cost.</p>
+      </div>
+      <form id="consultForm" class="reveal">
+        <label for="fName">Your name</label>
+        <input id="fName" type="text" required placeholder="Full name">
+        <label for="fGoal">Your main goal</label>
+        <select id="fGoal" required>
+          <option value="">Choose a goal</option>
+          <option>Get stronger</option>
+          <option>Lose body fat</option>
+          <option>Improve long-term health</option>
+          <option>Build muscle and shape my body</option>
+          <option>Improve mobility and posture</option>
+          <option>Prepare for a HYROX race</option>
+          <option>Not sure yet</option>
+        </select>
+        <label for="fTime">Preferred time for the consultation</label>
+        <input id="fTime" type="text" required placeholder="For example, weekday mornings or Tuesday after 6pm">
+        <label for="fNotes">Anything else (optional)</label>
+        <textarea id="fNotes" rows="3" placeholder="Training history, injuries to flag, questions"></textarea>
+        <button class="btn" type="submit">Send consultation request</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Tempo Performance</h4>
+        <p>One to one personal training with Julian Ernst in a private training area in Fitzrovia, central London.</p>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <p>1 Cavendish Mews North<br>Fitzrovia, London W1W 6LA<br>Entrance off Hallam Street</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="tel:+447448228996">07448 228996</a>
+        <a href="mailto:info@tempoperformance.com">info@tempoperformance.com</a>
+        <a href="https://www.instagram.com/tempoperformancept" target="_blank" rel="noopener">Instagram @tempoperformancept</a>
+      </div>
+    </div>
+    <div class="credit">
+      <span>Sample website built by Villesage</span>
+      <span>Tempo Performance · Fitzrovia</span>
+    </div>
+  </div>
+</footer>
+
+<a class="float-mail" href="mailto:info@tempoperformance.com?subject=Free%20consultation%20request" aria-label="Email Tempo Performance">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+// Mobile menu
+var burger=document.getElementById('burger'),mm=document.getElementById('mobileMenu');
+burger.addEventListener('click',function(){mm.classList.toggle('open')});
+mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('open')})});
+
+// Marquee: duplicate track for a seamless loop
+var track=document.getElementById('marqueeTrack');
+track.innerHTML+=track.innerHTML;
+
+// Programme filter tabs
+var tabs=document.querySelectorAll('.tab'),cards=document.querySelectorAll('.prog-card');
+tabs.forEach(function(tab){
+  tab.addEventListener('click',function(){
+    tabs.forEach(function(t){t.classList.remove('active')});
+    tab.classList.add('active');
+    var f=tab.getAttribute('data-filter');
+    cards.forEach(function(card){
+      var cats=(card.getAttribute('data-cat')||'').split(' ');
+      card.classList.toggle('hidden',!(f==='all'||cats.indexOf(f)>-1));
+    });
+    if(window.ScrollTrigger){ScrollTrigger.refresh()}
+  });
+});
+
+// FAQ accordion with sliding answers
+document.querySelectorAll('.faq-item').forEach(function(item){
+  var q=item.querySelector('.faq-q'),a=item.querySelector('.faq-a');
+  q.addEventListener('click',function(){
+    var open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(function(o){
+      o.classList.remove('open');o.querySelector('.faq-a').style.maxHeight='0px';
+    });
+    if(!open){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px'}
+  });
+});
+
+// Consultation form: opens a prefilled email
+document.getElementById('consultForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=document.getElementById('fName').value.trim(),
+      goal=document.getElementById('fGoal').value,
+      time=document.getElementById('fTime').value.trim(),
+      notes=document.getElementById('fNotes').value.trim();
+  var body='Hi Julian,\n\nI would like to request a free 30 minute consultation.\n\nName: '+name+'\nMain goal: '+goal+'\nPreferred time: '+time+(notes?'\nAnything else: '+notes:'')+'\n\nThanks.';
+  window.location.href='mailto:info@tempoperformance.com?subject='+encodeURIComponent('Free consultation request from '+name)+'&body='+encodeURIComponent(body);
+});
+
+// Motion: GSAP choreography, skipped entirely for reduced motion or if the CDN failed
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduced&&window.gsap&&window.ScrollTrigger){
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Hero entrance timeline: headline lines rise, stats punch in
+  var tl=gsap.timeline({defaults:{ease:'power3.out'}});
+  tl.from('.hero h1 .line-inner',{yPercent:110,duration:.9,stagger:.12})
+    .from('.hero .lead',{y:26,autoAlpha:0,duration:.6},'-=.45')
+    .from('.hero-actions .btn',{y:22,autoAlpha:0,duration:.5,stagger:.1},'-=.35')
+    .from('.hero .punch',{scale:.4,autoAlpha:0,duration:.55,ease:'back.out(2.2)',stagger:.12},'-=.25')
+    .from('.hero-photo',{x:60,autoAlpha:0,duration:.8},'-=.7')
+    .from('.hero-badge',{y:26,autoAlpha:0,duration:.5,ease:'back.out(1.8)'},'-=.4');
+
+  // ScrollTrigger batch reveals
+  gsap.set('.reveal',{y:44,autoAlpha:0});
+  ScrollTrigger.batch('.reveal',{
+    start:'top 88%',
+    onEnter:function(batch){gsap.to(batch,{y:0,autoAlpha:1,duration:.8,stagger:.1,ease:'power3.out',overwrite:true})}
+  });
+
+  // Parallax image with scrub
+  gsap.to('#parallaxImg',{
+    yPercent:16,ease:'none',
+    scrollTrigger:{trigger:'.parallax-band',start:'top bottom',end:'bottom top',scrub:true}
+  });
+}
+</script>
+</body>
+</html>
