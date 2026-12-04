@@ -39,7 +39,11 @@ h1,h2,h3{font-family:'Archivo',sans-serif}
 .block:hover{transform:translateY(-3px);border-color:rgba(200,245,66,0.45)}
 .block .k{font-size:10.5px;letter-spacing:0.24em;text-transform:uppercase;font-weight:700;color:var(--lime);margin-bottom:12px;display:flex;align-items:center;gap:8px}
 .block .k::before{content:"";width:7px;height:7px;background:var(--lime);border-radius:2px;flex:none}
-.b-brand{grid-column:span 7;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,rgba(10,11,9,0.05) 30%,rgba(10,11,9,0.92) 88%),url('https://www.tempoperformance.com/assets/tempo-coaching-display.webp') center/cover no-repeat}
+.b-brand{grid-column:span 7;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--panel)}
+.b-brand .brand-bg{position:absolute;inset:0;background:url('https://www.tempoperformance.com/assets/tempo-coaching-display.webp') center/cover no-repeat;animation:kenburns 16s ease-in-out infinite alternate;will-change:transform}
+.b-brand::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,9,0.05) 30%,rgba(10,11,9,0.92) 88%);pointer-events:none}
+.b-brand>div:not(.brand-bg){position:relative;z-index:1}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.08)}}
 .b-brand h1{font-size:clamp(38px,4.6vw,64px);font-weight:900;line-height:0.98;letter-spacing:-0.01em;text-transform:uppercase;max-width:11ch}
 .b-brand h1 em{font-style:normal;color:var(--lime)}
 .b-brand p{margin-top:14px;font-size:15.5px;line-height:1.55;color:#DDE3CE;max-width:46ch}
@@ -57,7 +61,15 @@ h1,h2,h3{font-family:'Archivo',sans-serif}
 .b-method{grid-column:span 7}
 .b-method .cells{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}
 @media(max-width:640px){.b-method .cells{grid-template-columns:repeat(2,1fr)}}
-.cell{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px 14px}
+.cell{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px 14px;animation:cellrun 4.8s linear infinite}
+.cell:nth-child(2){animation-delay:1.2s}
+.cell:nth-child(3){animation-delay:2.4s}
+.cell:nth-child(4){animation-delay:3.6s}
+@keyframes cellrun{
+  0%{border-color:var(--lime);background:#1B2010;box-shadow:0 0 0 1px rgba(200,245,66,0.35),0 0 24px rgba(200,245,66,0.14)}
+  22%{border-color:var(--lime);background:#1B2010;box-shadow:0 0 0 1px rgba(200,245,66,0.35),0 0 24px rgba(200,245,66,0.14)}
+  30%,100%{border-color:var(--line);background:var(--panel2);box-shadow:0 0 0 0 rgba(200,245,66,0)}
+}
 .cell .cn{font-family:'Archivo',sans-serif;font-weight:900;font-size:13px;color:var(--lime);letter-spacing:0.08em}
 .cell .ct{font-family:'Archivo',sans-serif;font-weight:800;font-size:17px;margin:6px 0 6px;text-transform:uppercase}
 .cell p{font-size:12.5px;color:var(--mut);line-height:1.5}
@@ -77,6 +89,8 @@ h1,h2,h3{font-family:'Archivo',sans-serif}
 .b-addr p{margin-top:10px;font-size:13.5px;color:var(--mut);line-height:1.6}
 .b-addr a{color:var(--lime);text-decoration:none;font-weight:600}
 .b-book{grid-column:span 8;background:#151806;border-color:rgba(200,245,66,0.5)}
+.b-book::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(200,245,66,0.07) 46%,rgba(200,245,66,0.18) 50%,rgba(200,245,66,0.07) 54%,transparent 68%);transform:translateX(-130%);animation:booksweep 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes booksweep{0%{transform:translateX(-130%)}42%,100%{transform:translateX(130%)}}
 .b-book h2{font-size:clamp(24px,2.6vw,32px);font-weight:900;text-transform:uppercase;line-height:1.05}
 .b-book .sub{margin-top:8px;font-size:14px;color:var(--mut);line-height:1.55;max-width:52ch}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
@@ -99,6 +113,10 @@ h1,h2,h3{font-family:'Archivo',sans-serif}
 #bookDone .ref{font-family:'Archivo',sans-serif;font-weight:900;color:var(--lime);font-size:19px;letter-spacing:0.06em}
 .flash{animation:flash 0.9s var(--ease)}
 @keyframes flash{0%{box-shadow:0 0 0 0 rgba(200,245,66,0)}25%{box-shadow:0 0 0 3px rgba(200,245,66,0.85)}100%{box-shadow:0 0 0 0 rgba(200,245,66,0)}}
+@media (prefers-reduced-motion: reduce){
+  .b-brand .brand-bg,.cell,.b-book::before{animation:none}
+  .b-brand .brand-bg{transform:none}
+}
 @media(max-width:980px){
   .b-brand,.b-photo,.b-stats,.b-method,.b-book{grid-column:span 12}
   .b-prog,.b-fac,.b-addr{grid-column:span 6}
@@ -137,6 +155,7 @@ footer a{color:var(--lime);text-decoration:none}
   <section class="bento" id="bentoGrid" aria-label="Tempo Performance at a glance">
 
     <div class="block b-brand">
+      <div class="brand-bg" aria-hidden="true"></div>
       <div>
         <h1>One to one. <em>No hiding.</em></h1>
         <p>A private training area in Fitzrovia, one client and one coach at a time, open 24 hours and strictly by appointment. Every plan starts with the Tempo Method and is built around your goal.</p>
